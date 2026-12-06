@@ -626,9 +626,260 @@ form.builder input:focus,form.builder select:focus,form.builder textarea:focus{b
    title case at medium weight — the clean institutional wordmark. The larger
    bronze monogram from the brand pass above stays as it is. */
 .brand .wm b{font-family:"Libre Franklin",sans-serif;font-weight:500;text-transform:none;letter-spacing:.01em;line-height:1.1;padding-top:0}
+
+/* ---------- Artistic touch (approved): fine paper grain + gentle fade-in ----------
+   A barely perceptible grain over the light fields only — white and warm-grey
+   sections — so the page reads as printed paper rather than flat screen white.
+   No colour, type or layout change: the texture is a monochrome SVG noise at
+   3% opacity, tiled small, sitting behind all content. */
+body,.hero,section.alt,footer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+/* Soft appearance on scroll for the main blocks — progressive enhancement
+   only. Content is fully visible by default: nothing is ever hidden waiting
+   for the observer. The script adds .reveal (no visual change) and, when a
+   block enters the viewport, .in, which plays a one-shot keyframe rise. If
+   the observer never fires — capture tools, old browsers, no script — every
+   block simply stays on the page, exactly as before. */
+@keyframes revealIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.reveal.in{animation:revealIn .65s ease both}
+@media(prefers-reduced-motion:reduce){
+  .reveal.in{animation:none}
+}
+
+/* ---------- Quote band: the firm's line as one strong gesture ----------
+   The existing quote leaves the About column and becomes a full-width band
+   in deep navy across the middle of the page. The AB monogram (the logo.svg
+   artwork) sits large at the right in bronze, faded back as a watermark;
+   the quote itself is set big in white, its attribution in bronze small
+   caps over a short bronze rule. Only text and artwork already on the site. */
+.quote-band{position:relative;background:var(--navy-deep);color:#fff;padding:88px 0;overflow:hidden}
+.quote-band .wrap{position:relative}
+.band-mark{position:absolute;right:-72px;top:50%;transform:translateY(-50%);width:410px;height:410px;opacity:.20;pointer-events:none}
+.band-in{position:relative;max-width:840px}
+.band-rule{display:block;width:52px;height:2px;background:var(--gold);margin-bottom:26px}
+.band-quote{margin:0}
+.band-quote p{font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.32;font-weight:500;letter-spacing:-.015em;margin:0 0 20px;color:#fff}
+.band-by{color:var(--gold2);font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:860px){
+  .quote-band{padding:58px 0}
+  .band-mark{width:250px;height:250px;right:-84px;opacity:.16}
+  .band-quote p{font-size:1.42rem;line-height:1.38}
+}
+
+/* ---------- Mobile interactive pass: bespoke, tactile, chaptered ----------
+   Everything in this pass is mobile-only (max-width:860px) or hidden on
+   desktop. The desktop page is untouched. The mobile site gains: a bronze
+   reading-progress hairline, a chapter running-head inside the sticky
+   header that names the section on screen, swipeable services with a
+   line-style progress indicator and prev/next tailoring arrows, a drawing
+   progress line through the process steps, smooth FAQ openings, tactile
+   press feedback, a subtle hero-photo parallax, and a monogram button
+   that opens a quick-consultation bottom sheet which pre-fills the
+   contact form. All motion is disabled under prefers-reduced-motion. */
+.scroll-progress{display:none}
+.mobile-chapter{display:none}
+.svc-controls,.svc-swipe-hint,.fab,.sheet,.sheet-backdrop{display:none}
+@media(max-width:860px){
+  *{-webkit-tap-highlight-color:transparent}
+  [id]{scroll-margin-top:118px}
+  /* Reading progress: one bronze hairline at the very top of the screen */
+  .scroll-progress{display:block;position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:rgba(15,42,68,.08)}
+  .scroll-progress span{display:block;height:100%;width:0;background:var(--gold)}
+  /* Chapter running head: a slim editorial row inside the sticky header
+     naming the section currently on screen, with the reading percentage */
+  .mobile-chapter{display:flex;order:4;flex:0 0 100%;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:2px;padding:7px 1px 1px;font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .mobile-chapter b{color:var(--navy);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-chapter span{color:var(--gold-ink);flex:none;font-variant-numeric:tabular-nums}
+  /* Tactile press feedback on every tappable surface */
+  .btn,.tabs button,.finder button,details summary,.svc-arrow,.svc-line,.fab,.sheet-opt{transition:transform .13s ease,background-color .18s ease,color .18s ease,border-color .18s ease,width .25s ease}
+  .btn:active,.tabs button:active,.finder button:active{transform:scale(.98)}
+  details summary:active{transform:scale(.995)}
+  .svc-arrow:active,.fab:active,.sheet-opt:active{transform:scale(.94)}
+  /* Hero photo: a whisper of parallax (JS sets the transform; the slight
+     scale keeps the edges covered while it drifts) */
+  .hero-img{overflow:hidden}
+  .hero-img img{transform:scale(1.07);will-change:transform}
+  /* Services: the panel accepts a horizontal swipe; it slides as it changes */
+  .svc-panel{touch-action:pan-y;cursor:grab}
+  .svc-panel:active{cursor:grabbing}
+  @keyframes svcOutL{to{opacity:0;transform:translateX(-20px)}}
+  @keyframes svcOutR{to{opacity:0;transform:translateX(20px)}}
+  @keyframes svcInL{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+  @keyframes svcInR{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+  .svc-panel.out-l{animation:svcOutL .16s ease both}
+  .svc-panel.out-r{animation:svcOutR .16s ease both}
+  .svc-panel.in-l{animation:svcInL .3s ease both}
+  .svc-panel.in-r{animation:svcInR .3s ease both}
+  .svc-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+  .svc-arrow{width:46px;height:46px;min-height:46px;flex:none;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:1.15rem;line-height:1;cursor:pointer;border-radius:2px}
+  .svc-arrow[disabled]{opacity:.32;pointer-events:none}
+  .svc-meta{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .svc-lines{display:flex;gap:6px;align-items:center}
+  .svc-line{border:0;padding:10px 0;width:22px;height:24px;min-height:0;background-color:var(--line);background-clip:content-box;cursor:pointer;border-radius:0}
+  .svc-line.on{background-color:var(--gold);width:36px}
+  .svc-counter{font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+  .svc-swipe-hint{display:block;text-align:center;margin:12px 0 0;font-size:.78rem;color:var(--muted);letter-spacing:.04em;transition:opacity .4s ease}
+  .svc-swipe-hint.used{opacity:0}
+  @keyframes hintNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+  .svc-swipe-hint i{font-style:normal;color:var(--gold-ink);display:inline-block;animation:hintNudge 1.8s ease-in-out infinite}
+  /* Process steps: a bronze line draws itself down the numbers as you read */
+  .steps{position:relative}
+  .steps-progress{position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:var(--line);z-index:0}
+  .steps-progress span{display:block;width:100%;height:0;background:var(--gold)}
+  .step{position:relative;z-index:1}
+  .step b{background:var(--bg);padding-right:8px}
+  /* FAQ: answers ease open instead of snapping */
+  @keyframes faqIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+  details[open ] .ans{animation:faqIn .32s ease both}
+  details summary::after{transition:transform .25s ease}
+  /* Monogram quick-action: a small navy disc with the AB mark, floating
+     above the call bar once the hero has passed; opens the sheet below */
+  .fab{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:85;width:56px;height:56px;min-height:56px;border-radius:50%;border:1px solid var(--gold);background:var(--navy-deep);color:#f8f4ea;font-family:"Libre Franklin",sans-serif;font-weight:600;font-size:.86rem;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 24px rgba(10,30,51,.28);opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+  .fab.show{opacity:1;transform:none;pointer-events:auto}
+  .fab i{position:absolute;top:11px;right:12px;width:6px;height:6px;border-radius:50%;background:var(--gold);font-style:normal}
+  /* Quick-consultation bottom sheet */
+  .sheet-backdrop{display:block;position:fixed;inset:0;z-index:125;background:rgba(10,30,51,.46);opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .sheet-backdrop.open{opacity:1;pointer-events:auto}
+  .sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:130;background:var(--bg);border-top:2px solid var(--gold);border-radius:16px 16px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .34s cubic-bezier(.32,.9,.35,1);box-shadow:0 -14px 40px rgba(10,30,51,.25);max-height:82vh;overflow-y:auto}
+  .sheet.open{transform:none}
+  .sheet-handle{width:44px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 16px}
+  .sheet h3{font-size:1.28rem;margin:0 0 4px;color:var(--navy)}
+  .sheet p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .sheet-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 2px;min-height:56px;cursor:pointer;color:var(--text);font-weight:600;font-size:1rem}
+  .sheet-opt:last-of-type{border-bottom:1px solid var(--line)}
+  .sheet-opt b{font-size:.76rem;font-weight:700;letter-spacing:.1em;color:var(--gold-ink);flex:none;font-variant-numeric:tabular-nums}
+  .sheet-opt span{flex:1}
+  .sheet-opt i{font-style:normal;color:var(--muted)}
+  .sheet-call{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;width:100%}
+  body.sheet-lock{overflow:hidden}
+  /* Contact form flash when the sheet hands over to it */
+  @keyframes formFlash{0%{box-shadow:0 0 0 0 rgba(156,138,99,0)}25%{box-shadow:0 0 0 3px rgba(156,138,99,.55)}100%{box-shadow:0 0 0 0 rgba(156,138,99,0)}}
+  form.builder.flash{animation:formFlash 1.1s ease .15s both;border-radius:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .svc-panel.out-l,.svc-panel.out-r,.svc-panel.in-l,.svc-panel.in-r,details[open ] .ans,form.builder.flash{animation:none}
+  .svc-swipe-hint i{animation:none}
+  .fab,.sheet,.sheet-backdrop,.mobile-callbar{transition:none}
+  .hero-img img{transform:none}
+}
+
+/* ---------- Mobile menu pass: a set menu, not a dropdown ----------
+   The open menu is composed like a printed contents page: each entry is
+   numbered in bronze by CSS counters, ruled with hairlines, and the
+   entries arrive in a short staggered cascade when the panel opens.
+   A quiet contact line closes the panel. Desktop never sees any of it. */
+.nav-foot{display:none}
+@media(max-width:860px){
+  .mobile-chapter{order:3}
+  header.main nav{order:4}
+  header.main nav.open{counter-reset:menuitem;padding-top:2px}
+  header.main nav.open a:not(.btn){
+    counter-increment:menuitem;
+    display:flex;align-items:baseline;gap:14px;
+    font-size:1.06rem;text-transform:none;letter-spacing:.01em;font-weight:600;color:var(--navy);
+    padding:15px 2px;
+    animation:menuIn .38s cubic-bezier(.3,.8,.3,1) both;
+  }
+  header.main nav.open a:not(.btn)::before{
+    content:counter(menuitem,decimal-leading-zero);
+    font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--gold-ink);flex:none;
+  }
+  header.main nav.open a:not(.btn)::after{
+    content:"→";margin-left:auto;color:var(--muted);font-weight:400;transition:transform .2s ease,color .2s ease;
+  }
+  header.main nav.open a:not(.btn):active{transform:none;color:var(--gold-ink)}
+  header.main nav.open a:not(.btn):active::after{transform:translateX(4px);color:var(--gold-ink)}
+  header.main nav.open a:nth-child(1){animation-delay:.03s}
+  header.main nav.open a:nth-child(2){animation-delay:.08s}
+  header.main nav.open a:nth-child(3){animation-delay:.13s}
+  header.main nav.open a:nth-child(4){animation-delay:.18s}
+  header.main nav.open a:nth-child(5){animation-delay:.23s}
+  header.main nav.open .btn{animation:menuIn .38s ease both;animation-delay:.3s}
+  @keyframes menuIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .nav-foot{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);margin-top:14px;padding:14px 2px 4px;animation:menuIn .38s ease both;animation-delay:.36s}
+  .nav-foot a{font-weight:700;color:var(--navy);text-decoration:none;font-size:.98rem;padding:0!important;border:0!important;animation:none!important;display:inline!important}
+  .nav-foot a::before,.nav-foot a::after{display:none!important}
+  .nav-foot span{font-size:.8rem;color:var(--muted)}
+}
+@media(prefers-reduced-motion:reduce){
+  header.main nav.open a:not(.btn),header.main nav.open .btn,.nav-foot{animation:none}
+}
+
+/* ---------- Audit corrections: one-row header, always-operable monogram ----------
+   The chapter indicator leaves the sticky header (the header is back to its
+   single approved row: brand, language, menu button) and becomes a small
+   floating pill under the header that only appears once the reader is well
+   into the page. The AB monogram button is visible and operable from the
+   moment the page loads — no scroll-gated reveal. */
+@media(max-width:860px){
+  [id]{scroll-margin-top:88px}
+  .mobile-chapter{display:none!important}
+  .fab{opacity:1;transform:none;pointer-events:auto}
+}
+
+/* ---------- Hero headline pass: no eyebrow, the name alone, services beneath ----------
+   The tracked small-caps line above the headline is gone. The headline is
+   just "Arturo Blanco, CPA", set large; the services that used to share the
+   headline now sit directly under it as one quiet line in navy, above the
+   existing lead paragraph. The earlier mobile shrink of the headline (it
+   existed only to fit the long two-part title) no longer applies. */
+.hero h1{font-size:clamp(2.5rem,4.8vw,3.6rem);margin-bottom:14px}
+.hero-services{font-size:1.18rem;font-weight:500;color:var(--navy);letter-spacing:-.01em;line-height:1.45;margin:0 0 20px;max-width:560px}
+@media(max-width:860px){
+  .hero h1{font-size:2.15rem;line-height:1.12;margin-bottom:12px}
+  .hero-services{font-size:1.05rem;margin-bottom:18px}
+}
+
+/* ---------- Guided form assistant + filing calendar (Tax section) ----------
+   The assistant asks three short questions and ends on the recommended
+   form; the calendar lists the 2027 season's federal and Florida dates
+   with a live countdown to the next one. Both follow the site's hairline,
+   unboxed treatment — bronze appears only on the progress segment and
+   the countdown figure. */
+.wizard{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 28px;margin-bottom:36px}
+.wiz-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.wiz-segs{display:flex;gap:6px}
+.wiz-segs span{display:block;width:34px;height:2px;background:var(--line)}
+.wiz-segs span.done{background:var(--navy)}
+.wiz-segs span.on{background:var(--gold)}
+.wiz-step{font-size:.74rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.wiz-q{font-size:1.35rem;margin:0 0 16px;color:var(--navy)}
+.wiz-opts{display:flex;flex-wrap:wrap;gap:10px}
+.wiz-opts button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:13px 18px;min-height:52px;font-weight:600;cursor:pointer;border-radius:2px;text-align:left;transition:transform .13s ease,border-color .18s ease}
+.wiz-opts button:hover{border-color:var(--navy)}
+.wiz-opts button:active{transform:scale(.98)}
+.wiz-back{background:none;border:0;color:var(--muted);font-weight:600;cursor:pointer;padding:8px 2px;margin-top:14px;min-height:40px}
+.wiz-back:hover{color:var(--navy)}
+.wiz-done{font-size:.74rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+.wiz-result h3{font-size:1.6rem;margin:0 0 8px;color:var(--navy)}
+.wiz-result p{color:var(--muted);margin:0 0 16px;max-width:620px}
+.wiz-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+.wiz-actions .wiz-back{margin-top:0}
+.taxcal{margin-top:46px}
+.cal-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 22px;border-top:1px solid var(--line);padding-top:26px;margin-bottom:6px}
+.cal-head h3{font-size:1.35rem;margin:0;color:var(--navy)}
+.cal-next{margin:0;color:var(--muted);font-size:.98rem}
+.cal-next b{color:var(--navy)}
+.cal-next span{color:var(--gold-ink);font-weight:700;white-space:nowrap}
+.cal-row{display:grid;grid-template-columns:215px 1fr auto;gap:6px 22px;padding:14px 10px;border-bottom:1px solid var(--line);align-items:baseline}
+.cal-row.next{background:var(--bg2)}
+.cal-row.past{opacity:.48}
+.cal-date{font-weight:700;color:var(--navy);font-size:.95rem}
+.cal-what{font-size:.97rem}
+.cal-form{font-weight:700;color:var(--muted);font-size:.85rem;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:860px){
+  .wiz-opts{flex-direction:column}
+  .wiz-opts button{width:100%}
+  .wiz-q{font-size:1.22rem}
+  .cal-head{flex-direction:column}
+  .cal-row{grid-template-columns:1fr auto;padding:13px 6px}
+  .cal-date{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 <header class="main"><div class="wrap">
   <a class="brand" href="#top" aria-label="Arturo Blanco CPA — home"><svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="Arturo Blanco CPA monogram"><rect x="1" y="1" width="62" height="62" fill="#6d5c36"/><rect x="6" y="6" width="52" height="52" fill="none" stroke="#a79b78" stroke-opacity=".55"/><text x="32" y="37" text-anchor="middle" font-family="'Libre Franklin',sans-serif" font-size="20" font-weight="600" letter-spacing="1.5" fill="#f8f4ea">AB</text><rect x="22" y="44" width="20" height="1.6" fill="#dccfa9"/></svg><span class="wm"><b>Arturo Blanco</b><span>CPA · Boca Raton, Florida</span></span></a>
   <span class="lang" aria-label="Language"><button id="btnEN" class="on" onclick="setLang('en')">EN</button><button id="btnES" onclick="setLang('es')">ES</button></span>
@@ -636,15 +887,15 @@ form.builder input:focus,form.builder select:focus,form.builder textarea:focus{b
   <nav id="mainNav">
     <a href="#about" class="hide" data-i18n="navAbout">About</a><a href="#services" class="hide" data-i18n="navServices">Services</a><a href="#tax" data-i18n="navTax">Tax</a><a href="#faq" class="hide" data-i18n="navFaq">FAQ</a><a href="#contact" data-i18n="navContact">Contact</a>
     <a class="btn btn-gold" href="#contact" style="padding:10px 16px;min-height:44px" data-i18n="navCta">Free Consultation</a>
+    <div class="nav-foot"><a href="tel:+15613741073">(561) 374-1073</a><span>2424 N Federal Hwy, Suite 116 · Boca Raton</span></div>
   </nav>
 </div></header>
-
 <main id="top">
 <!-- HERO -->
 <section class="hero" style="padding:0"><div class="wrap" style="max-width:none">
   <div class="hero-text">
-    <div class="eyebrow" data-i18n="heroEyebrow">Certified Public Accountant · Boca Raton, Florida</div>
-    <h1 data-i18n="heroH1">Arturo Blanco, CPA. <em>Tax, bookkeeping, payroll and outsourced CFO services</em> in Boca Raton.</h1>
+    <h1 data-i18n="heroH1">Arturo Blanco, CPA</h1>
+    <p class="hero-services" data-i18n="heroServices">Tax, bookkeeping, payroll and outsourced CFO services in Boca Raton.</p>
     <p class="lead" data-i18n="heroLead">Accounting Results &amp; Tax Services LLC — a CPA with more than 20 years of international accounting experience. He started his career at a Big 4 accounting firm and served as CFO for several large multinational companies.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="tel:+15613741073" data-i18n="heroCall">Call (561) 374-1073</a>
@@ -686,8 +937,17 @@ form.builder input:focus,form.builder select:focus,form.builder textarea:focus{b
           <div class="row"><dt data-i18n="recOfficeL">Office</dt><dd data-i18n="recOfficeV">2424 N Federal Hwy, Suite 116, Boca Raton, FL 33431 — 9:00 AM to 5:00 PM. Visits welcome during business hours.</dd></div>
         </dl>
       </div>
-      <div class="quote"><p data-i18n="quoteText">“We strongly believe in building long-term relationships with our clients.”</p><span data-i18n="quoteBy">Our Approach — Arturo Blanco CPA</span></div>
     </div>
+  </div>
+</div></section>
+
+<!-- QUOTE BAND -->
+<section class="quote-band" aria-label="Our approach"><div class="wrap">
+  <svg class="band-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="61" height="61" fill="none" stroke="#a79b78"/><rect x="6" y="6" width="52" height="52" fill="none" stroke="#a79b78" stroke-opacity=".55"/><text x="32" y="37" text-anchor="middle" font-family="'Libre Franklin',sans-serif" font-size="20" font-weight="600" letter-spacing="1.5" fill="#a79b78">AB</text><rect x="22" y="44" width="20" height="1.6" fill="#a79b78"/></svg>
+  <div class="band-in">
+    <span class="band-rule" aria-hidden="true"></span>
+    <blockquote class="band-quote"><p data-i18n="quoteText">“We strongly believe in building long-term relationships with our clients.”</p></blockquote>
+    <span class="band-by" data-i18n="quoteBy">Our Approach — Arturo Blanco CPA</span>
   </div>
 </div></section>
 
@@ -696,6 +956,12 @@ form.builder input:focus,form.builder select:focus,form.builder textarea:focus{b
   <div class="sec-head"><div class="kicker" data-i18n="svcKicker">Services</div><h2 data-i18n="svcH2">Bookkeeping, tax preparation, payroll and outsourced CFO.</h2><p data-i18n="svcIntro">Select a service to see what it includes.</p></div>
   <div class="tabs" role="tablist" id="svcTabs"></div>
   <div class="svc-panel" id="svcPanel"></div>
+  <div class="svc-controls">
+    <button class="svc-arrow" id="svcPrev" type="button" aria-label="Previous service">←</button>
+    <div class="svc-meta"><div class="svc-lines" id="svcLines"></div><span class="svc-counter" id="svcCounter"></span></div>
+    <button class="svc-arrow" id="svcNext" type="button" aria-label="Next service">→</button>
+  </div>
+  <p class="svc-swipe-hint" id="svcHint"><span data-i18n="svcSwipe">Swipe to explore the services</span> <i aria-hidden="true">→</i></p>
 
   <div class="ledger">
     <div class="lrow"><h3 data-i18n="led1h">Behind on your books?</h3><p data-i18n="led1p">Provide your bank or credit card documents, or access to your accounting system, and we will bring your bookkeeping current. Catch-up fees are based on account activity.</p></div>
@@ -716,13 +982,13 @@ form.builder input:focus,form.builder select:focus,form.builder textarea:focus{b
 <!-- TAX -->
 <section id="tax" class="alt"><div class="wrap">
   <div class="sec-head"><div class="kicker" data-i18n="taxKicker">Tax Preparation</div><h2 data-i18n="taxH2">Find your form: 1040, 1040-NR, 1040-X, 1065, 1120, 1120-S.</h2><p data-i18n="taxP">Tell us your situation:</p></div>
-  <div class="finder" id="finder"></div>
-  <div class="forms-box" id="formsBox"></div>
+  <div class="wizard" id="wizard"></div>
   <div class="ledger">
     <div class="lrow"><h3 data-i18n="tled1h">Amended returns — Form 1040-X</h3><p data-i18n="tled1p">We prepare amended returns using Form 1040-X.</p></div>
     <div class="lrow"><h3 data-i18n="tled2h">Non-resident returns — Form 1040-NR</h3><p data-i18n="tled2p">Form 1040-NR is the return for non-resident aliens.</p></div>
     <div class="lrow"><h3 data-i18n="tled3h">Payroll tax forms</h3><p data-i18n="tled3p">W-2, W-3, 940, 941 and Florida RT-6.</p></div>
   </div>
+  <div class="taxcal" id="taxcal"></div>
 </div></section>
 
 <!-- PROCESS -->
@@ -782,6 +1048,16 @@ form.builder input:focus,form.builder select:focus,form.builder textarea:focus{b
 <div class="wrap"><div class="foot-bottom"><span>© 2026 Accounting Results &amp; Tax Services LLC · Boca Raton, Florida</span><span data-i18n="footCert">Certified QuickBooks Online ProAdvisor · Se Habla Español</span><span><a href="https://www.arturoblancocpa.com" target="_blank" rel="noopener">arturoblancocpa.com</a></span></div></div>
 </footer>
 
+<button class="fab" id="fabBtn" type="button" aria-label="Quick consultation options" aria-haspopup="dialog">AB<i aria-hidden="true"></i></button>
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h3 id="sheetTitle" data-i18n="sheetTitle">How can we help?</h3>
+  <p data-i18n="sheetSub">Choose one — we will set up your complimentary consultation request.</p>
+  <div id="sheetOpts"></div>
+  <a class="btn btn-gold sheet-call" href="tel:+15613741073" data-i18n="cbCall">Call (561) 374-1073</a>
+</div>
+
 <div class="mobile-callbar"><a class="btn btn-gold" href="tel:+15613741073" data-i18n="cbCall">Call (561) 374-1073</a><a class="btn btn-outline" href="#contact" data-i18n="cbFree">Free Consultation</a></div>
 
 <script>
@@ -791,8 +1067,8 @@ en:{
  docTitle:"Arturo Blanco CPA — Boca Raton | Tax, Bookkeeping & Outsourced CFO",
  tbSpanish:"Se Habla Español",
  navAbout:"About",navServices:"Services",navTax:"Tax",navFaq:"FAQ",navContact:"Contact",navCta:"Free Consultation",
- heroEyebrow:"Certified Public Accountant · Boca Raton, Florida",
- heroH1:"Arturo Blanco, CPA. <em>Tax, bookkeeping, payroll and outsourced CFO services</em> in Boca Raton.",
+ heroH1:"Arturo Blanco, CPA",
+ heroServices:"Tax, bookkeeping, payroll and outsourced CFO services in Boca Raton.",
  heroLead:"Accounting Results &amp; Tax Services LLC — a CPA with more than 20 years of international accounting experience. He started his career at a Big 4 accounting firm and served as CFO for several large multinational companies.",
  heroCall:"Call (561) 374-1073",heroConsult:"Request a consultation →",
  stat1:"Years of international accounting experience",stat2:"Career started at a Big 4 accounting firm",stat3:"CFO for several large multinational companies",
@@ -817,7 +1093,8 @@ en:{
  cfoP:"An outsourced or interim CFO provides finance, business, accounting and operational guidance — full-time, part-time or interim. Arturo Blanco served as CFO for several large multinational companies.",
  cfoBtn:"Discuss a CFO engagement",cfoCardH:"What the service includes",
  cfoLi1:"Finance guidance",cfoLi2:"Business guidance",cfoLi3:"Accounting guidance",cfoLi4:"Operational guidance",cfoLi5:"Full-time, part-time or interim engagements",
- taxKicker:"Tax Preparation",taxH2:"Find your form: 1040, 1040-NR, 1040-X, 1065, 1120, 1120-S.",taxP:"Tell us your situation:",
+ taxKicker:"Tax Preparation",taxH2:"Find your form: 1040, 1040-NR, 1040-X, 1065, 1120, 1120-S.",taxP:"Answer three short questions — we will point you to the right form:",
+ calH:"Key dates — 2027 filing season",calNext:"Next deadline",calToday:"due today",calTomorrow:"due tomorrow",calIn:"in {n} days",calDone:"The 2027 filing season deadlines have passed — call us about planning for next year.",
  tled1h:"Amended returns — Form 1040-X",tled1p:"We prepare amended returns using Form 1040-X.",
  tled2h:"Non-resident returns — Form 1040-NR",tled2p:"Form 1040-NR is the return for non-resident aliens.",
  tled3h:"Payroll tax forms",tled3p:"W-2, W-3, 940, 941 and Florida RT-6.",
@@ -839,6 +1116,7 @@ en:{
  footSvcH:"Services",footSvc1:"Bookkeeping",footSvc2:"Outsourced CFO",footSvc3:"Tax preparation",footSvc4:"Payroll services",
  footVisitH:"Visit",footHours:"9:00 AM – 5:00 PM",footCert:"Certified QuickBooks Online ProAdvisor · Se Habla Español",
  cbCall:"Call (561) 374-1073",cbFree:"Free Consultation",
+ svcSwipe:"Swipe to explore the services",sheetTitle:"How can we help?",sheetSub:"Choose one — we will set up your complimentary consultation request.",
  officeAlt:"Aerial view of Peninsula Plaza, the office building at 2424 North Federal Highway, Boca Raton, Florida",
  officeCap:"<b>Peninsula Plaza</b> — 2424 North Federal Highway, Suite 116, Boca Raton, FL 33431 · Photo: Bisnow",
  svcSideH:"Good to know",svcAsk:"Ask about ",formsCall:"Call (561) 374-1073 to start",sendBtn:"Send by email →"
@@ -847,8 +1125,8 @@ es:{
  docTitle:"Arturo Blanco CPA — Boca Raton | Impuestos, Contabilidad y CFO Externo",
  tbSpanish:"Se habla español",
  navAbout:"Nosotros",navServices:"Servicios",navTax:"Impuestos",navFaq:"Preguntas",navContact:"Contacto",navCta:"Consulta gratuita",
- heroEyebrow:"Contador Público Certificado · Boca Raton, Florida",
- heroH1:"Arturo Blanco, CPA. <em>Servicios de impuestos, contabilidad, nómina y CFO externo</em> en Boca Raton.",
+ heroH1:"Arturo Blanco, CPA",
+ heroServices:"Servicios de impuestos, contabilidad, nómina y CFO externo en Boca Raton.",
  heroLead:"Accounting Results &amp; Tax Services LLC — un CPA con más de 20 años de experiencia internacional en contabilidad. Inició su carrera en una firma de contabilidad Big 4 y fue CFO de varias grandes empresas multinacionales.",
  heroCall:"Llamar al (561) 374-1073",heroConsult:"Solicitar una consulta →",
  stat1:"Años de experiencia internacional en contabilidad",stat2:"Su carrera comenzó en una firma de contabilidad Big 4",stat3:"CFO de varias grandes empresas multinacionales",
@@ -873,7 +1151,8 @@ es:{
  cfoP:"Un CFO externo o interino brinda orientación financiera, comercial, contable y operativa — a tiempo completo, medio tiempo o de forma interina. Arturo Blanco fue CFO de varias grandes empresas multinacionales.",
  cfoBtn:"Consultar sobre el servicio de CFO",cfoCardH:"Qué incluye el servicio",
  cfoLi1:"Orientación financiera",cfoLi2:"Orientación comercial",cfoLi3:"Orientación contable",cfoLi4:"Orientación operativa",cfoLi5:"Modalidades de tiempo completo, medio tiempo o interina",
- taxKicker:"Preparación de impuestos",taxH2:"Encuentre su formulario: 1040, 1040-NR, 1040-X, 1065, 1120, 1120-S.",taxP:"Cuéntenos su situación:",
+ taxKicker:"Preparación de impuestos",taxH2:"Encuentre su formulario: 1040, 1040-NR, 1040-X, 1065, 1120, 1120-S.",taxP:"Responda tres preguntas cortas y le señalamos el formulario correcto:",
+ calH:"Fechas clave — temporada 2027",calNext:"Próximo vencimiento",calToday:"vence hoy",calTomorrow:"vence mañana",calIn:"en {n} días",calDone:"Los vencimientos de la temporada 2027 ya pasaron — llámenos para planificar el próximo año.",
  tled1h:"Declaraciones enmendadas — Formulario 1040-X",tled1p:"Preparamos declaraciones enmendadas con el Formulario 1040-X.",
  tled2h:"No residentes — Formulario 1040-NR",tled2p:"El Formulario 1040-NR es la declaración para no residentes extranjeros.",
  tled3h:"Formularios de impuestos de nómina",tled3p:"W-2, W-3, 940, 941 y RT-6 de Florida.",
@@ -895,6 +1174,7 @@ es:{
  footSvcH:"Servicios",footSvc1:"Contabilidad",footSvc2:"CFO externo",footSvc3:"Preparación de impuestos",footSvc4:"Servicios de nómina",
  footVisitH:"Visítenos",footHours:"9:00 AM – 5:00 PM",footCert:"ProAdvisor certificado de QuickBooks Online · Se habla español",
  cbCall:"Llamar (561) 374-1073",cbFree:"Consulta gratuita",
+ svcSwipe:"Deslice para explorar los servicios",sheetTitle:"¿En qué podemos ayudarle?",sheetSub:"Elija una opción — prepararemos su solicitud de consulta gratuita.",
  officeAlt:"Vista aérea de Peninsula Plaza, el edificio de oficinas en 2424 North Federal Highway, Boca Raton, Florida",
  officeCap:"<b>Peninsula Plaza</b> — 2424 North Federal Highway, Suite 116, Boca Raton, FL 33431 · Foto: Bisnow",
  svcSideH:"Para tener en cuenta",svcAsk:"Consultar sobre ",formsCall:"Llamar al (561) 374-1073 para empezar",sendBtn:"Enviar por correo →"
@@ -917,28 +1197,135 @@ es:{
 }};
 var svcKeys=Object.keys(SERVICES.en), curSvc='bookkeeping';
 function renderTabs(){var S=SERVICES[LANG];document.getElementById('svcTabs').innerHTML=svcKeys.map(function(k){return '<button role="tab" class="'+(k===curSvc?'on':'')+'" onclick="curSvc=\''+k+'\';renderTabs();renderSvc()">'+S[k].label+'</button>'}).join('')}
-function renderSvc(){var s=SERVICES[LANG][curSvc];document.getElementById('svcPanel').innerHTML='<div><h3>'+s.title+'</h3><p>'+s.desc+'</p><ul class="check">'+s.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div><div class="svc-side"><h4>'+I18N[LANG].svcSideH+'</h4><div class="big">'+s.side+'</div><a class="btn btn-navy" href="#contact" style="margin-top:20px">'+I18N[LANG].svcAsk+s.label+'</a></div>'}
+function renderSvc(){var s=SERVICES[LANG][curSvc];document.getElementById('svcPanel').innerHTML='<div><h3>'+s.title+'</h3><p>'+s.desc+'</p><ul class="check">'+s.items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div><div class="svc-side"><h4>'+I18N[LANG].svcSideH+'</h4><div class="big">'+s.side+'</div><a class="btn btn-navy" href="#contact" style="margin-top:20px">'+I18N[LANG].svcAsk+s.label+'</a></div>';if(typeof renderSvcMeta==='function')renderSvcMeta()}
 renderTabs();renderSvc();
 
-var FINDER={
+/* ---------- Guided form assistant: three questions, one recommendation ----------
+   Q1 individual or business; Q2 residency or entity type; Q3 a correction
+   or employees. Every outcome is a form the practice already lists. */
+var WIZ={
 en:{
- individual:{label:"Individual",title:"Individual return",desc:"Form 1040 for individual returns.",forms:["Form 1040","Form 1040-X (amended)"]},
- business:{label:"Business / Corp",title:"Business & corporate returns",desc:"Partnership and corporate returns.",forms:["Form 1065 — Partnership","Form 1120 — C Corporation","Form 1120-S — S Corporation"]},
- nonresident:{label:"Non-Resident",title:"Non-resident return",desc:"Form 1040-NR for non-resident aliens.",forms:["Form 1040-NR"]},
- payroll:{label:"Payroll",title:"Payroll tax forms",desc:"Payroll forms prepared as part of tax preparation.",forms:["Form W-2","Form W-3","Form 940","Form 941","Form RT-6 (Florida)"]},
- amended:{label:"Amended",title:"Amended returns",desc:"Form 1040-X amends a return already filed.",forms:["Form 1040-X"]}
+ stepWord:"Step",ofWord:"of",back:"Back",restart:"Start over",resultWord:"Your recommended form",
+ qWho:"Who is this return for?",oInd:"An individual",oBiz:"A business",
+ qRes:"Are you a U.S. resident for tax purposes?",oRes:"Yes — resident",oNon:"No — non-resident",
+ qEnt:"What type of business is it?",oPart:"Partnership",oC:"C corporation",oS:"S corporation",
+ qFix:"Do you need to correct a return you already filed?",oNew:"No — a new return",oFix:"Yes — correct a filed return",
+ qEmp:"Do you have employees on payroll?",oYes:"Yes",oNo:"No",
+ r1040t:"Form 1040",r1040d:"The individual income tax return for U.S. residents.",
+ rNRt:"Form 1040-NR",rNRd:"The return for non-resident aliens with U.S. income.",
+ rXt:"Form 1040-X",rXd:"Form 1040-X amends a return already filed — including a Form 1040-NR.",
+ r1065t:"Form 1065",r1065d:"The return for partnerships.",
+ r1120t:"Form 1120",r1120d:"The return for C corporations.",
+ r1120St:"Form 1120-S",r1120Sd:"The return for S corporations.",
+ payNote:"With employees, you will also need the payroll tax forms:",
+ cta:"Request a free consultation →"
 },
 es:{
- individual:{label:"Individual",title:"Declaración individual",desc:"Formulario 1040 para declaraciones individuales.",forms:["Formulario 1040","Formulario 1040-X (enmendada)"]},
- business:{label:"Empresas",title:"Declaraciones de empresas y corporaciones",desc:"Declaraciones de sociedades y corporaciones.",forms:["Formulario 1065 — Sociedades","Formulario 1120 — Corporación C","Formulario 1120-S — Corporación S"]},
- nonresident:{label:"No residentes",title:"Declaración para no residentes extranjeros",desc:"Formulario 1040-NR: declaración para no residentes extranjeros.",forms:["Formulario 1040-NR"]},
- payroll:{label:"Nómina",title:"Formularios de impuestos de nómina",desc:"Formularios de nómina preparados como parte de la preparación de impuestos.",forms:["Formulario W-2","Formulario W-3","Formulario 940","Formulario 941","Formulario RT-6 (Florida)"]},
- amended:{label:"Enmendadas",title:"Declaraciones enmendadas",desc:"El Formulario 1040-X enmienda una declaración ya presentada.",forms:["Formulario 1040-X"]}
+ stepWord:"Paso",ofWord:"de",back:"Atrás",restart:"Empezar de nuevo",resultWord:"Su formulario recomendado",
+ qWho:"¿Para quién es la declaración?",oInd:"Una persona",oBiz:"Una empresa",
+ qRes:"¿Es residente de EE. UU. para fines fiscales?",oRes:"Sí — residente",oNon:"No — no residente",
+ qEnt:"¿Qué tipo de empresa es?",oPart:"Sociedad (partnership)",oC:"Corporación C",oS:"Corporación S",
+ qFix:"¿Necesita corregir una declaración ya presentada?",oNew:"No — es una declaración nueva",oFix:"Sí — corregir una ya presentada",
+ qEmp:"¿Tiene empleados en nómina?",oYes:"Sí",oNo:"No",
+ r1040t:"Formulario 1040",r1040d:"La declaración individual de impuestos para residentes de EE. UU.",
+ rNRt:"Formulario 1040-NR",rNRd:"La declaración para no residentes extranjeros con ingresos en EE. UU.",
+ rXt:"Formulario 1040-X",rXd:"El Formulario 1040-X enmienda una declaración ya presentada — incluido un Formulario 1040-NR.",
+ r1065t:"Formulario 1065",r1065d:"La declaración para sociedades (partnerships).",
+ r1120t:"Formulario 1120",r1120d:"La declaración para corporaciones C.",
+ r1120St:"Formulario 1120-S",r1120Sd:"La declaración para corporaciones S.",
+ payNote:"Con empleados, también necesitará los formularios de impuestos de nómina:",
+ cta:"Solicitar una consulta gratuita →"
 }};
-var fKeys=Object.keys(FINDER.en), curF='business';
-function renderFinder(){var F=FINDER[LANG];document.getElementById('finder').innerHTML=fKeys.map(function(k){return '<button class="'+(k===curF?'on':'')+'" onclick="curF=\''+k+'\';renderFinder();renderForms()">'+F[k].label+'</button>'}).join('')}
-function renderForms(){var f=FINDER[LANG][curF];document.getElementById('formsBox').innerHTML='<h3>'+f.title+'</h3><p>'+f.desc+'</p><div class="form-tags">'+f.forms.map(function(x,i){return '<span class="'+(i===0?'hl':'')+'">'+x+'</span>'}).join('')+'</div><a class="btn btn-gold" href="tel:+15613741073">'+I18N[LANG].formsCall+'</a>'}
-renderFinder();renderForms();
+var wizAns={};
+function wizSteps(){
+ var W=WIZ[LANG];
+ var steps=[{key:'who',q:W.qWho,opts:[['ind',W.oInd],['biz',W.oBiz]]}];
+ if(wizAns.who==='ind'){
+  steps.push({key:'res',q:W.qRes,opts:[['res',W.oRes],['non',W.oNon]]});
+  steps.push({key:'fix',q:W.qFix,opts:[['new',W.oNew],['fix',W.oFix]]});
+ }else if(wizAns.who==='biz'){
+  steps.push({key:'ent',q:W.qEnt,opts:[['part',W.oPart],['c',W.oC],['s',W.oS]]});
+  steps.push({key:'emp',q:W.qEmp,opts:[['yes',W.oYes],['no',W.oNo]]});
+ }
+ return steps;
+}
+function wizResultHTML(){
+ var W=WIZ[LANG],a=wizAns,t,d,forms;
+ if(a.who==='ind'){
+  if(a.fix==='fix'){t=W.rXt;d=W.rXd;forms=[W.rXt]}
+  else if(a.res==='non'){t=W.rNRt;d=W.rNRd;forms=[W.rNRt]}
+  else{t=W.r1040t;d=W.r1040d;forms=[W.r1040t]}
+ }else{
+  if(a.ent==='part'){t=W.r1065t;d=W.r1065d;forms=[W.r1065t]}
+  else if(a.ent==='c'){t=W.r1120t;d=W.r1120d;forms=[W.r1120t]}
+  else{t=W.r1120St;d=W.r1120Sd;forms=[W.r1120St]}
+  if(a.emp==='yes'){d+=' '+W.payNote;forms=forms.concat(['W-2','W-3','940','941','RT-6'])}
+ }
+ return '<div class="wiz-result"><span class="wiz-done">'+W.resultWord+'</span><h3>'+t+'</h3><p>'+d+'</p><div class="form-tags">'+forms.map(function(x,i){return '<span class="'+(i===0?'hl':'')+'">'+x+'</span>'}).join('')+'</div><div class="wiz-actions"><a class="btn btn-gold" href="#contact">'+W.cta+'</a><button type="button" class="wiz-back" id="wizRestart">'+W.restart+'</button></div></div>';
+}
+function renderWizard(){
+ var box=document.getElementById('wizard'); if(!box)return;
+ var W=WIZ[LANG],steps=wizSteps(),total=3,cur=0;
+ while(cur<steps.length&&wizAns[steps[cur].key])cur++;
+ if(cur>=steps.length){
+  box.innerHTML=wizResultHTML();
+  document.getElementById('wizRestart').addEventListener('click',function(){wizAns={};renderWizard()});
+  return;
+ }
+ var s=steps[cur],segs='';
+ for(var i=0;i<total;i++)segs+='<span class="'+(i<cur?'done':i===cur?'on':'')+'"></span>';
+ var html='<div class="wiz-top"><div class="wiz-segs" aria-hidden="true">'+segs+'</div><span class="wiz-step">'+W.stepWord+' '+(cur+1)+' '+W.ofWord+' '+total+'</span></div>';
+ html+='<h3 class="wiz-q">'+s.q+'</h3><div class="wiz-opts">'+s.opts.map(function(o){return '<button type="button" data-k="'+s.key+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>';
+ if(cur>0)html+='<button type="button" class="wiz-back" id="wizBack">← '+W.back+'</button>';
+ box.innerHTML=html;
+ box.querySelectorAll('.wiz-opts button').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.getAttribute('data-k');wizAns[k]=b.getAttribute('data-v');
+  if(k==='who'){delete wizAns.res;delete wizAns.fix;delete wizAns.ent;delete wizAns.emp}
+  if(k==='res'||k==='ent'){delete wizAns.fix;delete wizAns.emp}
+  renderWizard();
+ })});
+ var back=document.getElementById('wizBack');
+ if(back)back.addEventListener('click',function(){delete wizAns[steps[cur-1].key];renderWizard()});
+}
+renderWizard();
+
+/* ---------- Filing calendar: 2027 season, federal + Florida ----------
+   Fixed real deadlines; the countdown to the next one is computed from
+   the visitor's clock when the page opens. */
+var CAL=[
+ {d:"2027-01-15",en:"Fourth-quarter 2026 estimated tax payment",es:"Pago estimado de impuestos — cuarto trimestre de 2026",f:"1040-ES"},
+ {d:"2027-03-15",en:"Partnership and S corporation returns due",es:"Vencen las declaraciones de sociedades y corporaciones S",f:"1065 · 1120-S"},
+ {d:"2027-04-15",en:"Individual and C corporation returns due — first-quarter 2027 estimated payment",es:"Vencen las declaraciones individuales y de corporaciones C — pago estimado del primer trimestre de 2027",f:"1040 · 1120"},
+ {d:"2027-04-30",en:"Florida reemployment tax — first quarter 2027",es:"Impuesto de reempleo de Florida — primer trimestre de 2027",f:"RT-6"},
+ {d:"2027-06-15",en:"Second-quarter 2027 estimated tax payment",es:"Pago estimado de impuestos — segundo trimestre de 2027",f:"1040-ES"},
+ {d:"2027-09-15",en:"Extended partnership and S corporation returns due — third-quarter estimated payment",es:"Vencen las declaraciones extendidas de sociedades y corporaciones S — pago estimado del tercer trimestre",f:"1065 · 1120-S"},
+ {d:"2027-10-15",en:"Extended individual returns due",es:"Vencen las declaraciones individuales extendidas",f:"1040"}
+];
+function renderCal(){
+ var box=document.getElementById('taxcal'); if(!box)return;
+ var now=new Date(); now.setHours(0,0,0,0);
+ var nextIdx=-1;
+ var items=CAL.map(function(c,i){
+  var dt=new Date(c.d+'T00:00:00'),past=dt<now;
+  if(!past&&nextIdx<0)nextIdx=i;
+  return {c:c,dt:dt,past:past};
+ });
+ var head='<div class="cal-head"><h3>'+I18N[LANG].calH+'</h3>';
+ if(nextIdx>=0){
+  var n=items[nextIdx],days=Math.round((n.dt-now)/86400000);
+  var when=days===0?I18N[LANG].calToday:days===1?I18N[LANG].calTomorrow:I18N[LANG].calIn.replace('{n}',days);
+  head+='<p class="cal-next">'+I18N[LANG].calNext+': <b>'+n.c[LANG]+'</b> — <span>'+when+'</span></p>';
+ }else{
+  head+='<p class="cal-next">'+I18N[LANG].calDone+'</p>';
+ }
+ head+='</div>';
+ var rows=items.map(function(it,i){
+  var ds=it.dt.toLocaleDateString(LANG==='es'?'es-ES':'en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  return '<div class="cal-row'+(it.past?' past':'')+(i===nextIdx?' next':'')+'"><div class="cal-date">'+ds+'</div><div class="cal-what">'+it.c[LANG]+'</div><div class="cal-form">'+it.c.f+'</div></div>';
+ }).join('');
+ box.innerHTML=head+'<div class="cal-list">'+rows+'</div>';
+}
+renderCal();
 
 var FAQS={
 en:[
@@ -988,7 +1375,7 @@ function setLang(l){
  document.getElementById('btnEN').classList.toggle('on',l==='en');
  document.getElementById('btnES').classList.toggle('on',l==='es');
  document.documentElement.lang=l;
- renderTabs();renderSvc();renderFinder();renderForms();renderFaqs();
+ renderTabs();renderSvc();renderWizard();renderCal();renderFaqs();
  var out=document.getElementById('reqOut'); out.classList.remove('show'); out.textContent=''; delete out.dataset.txt;
  var nx=out.nextElementSibling; if(nx&&nx.tagName==='A') nx.remove();
 }
@@ -1009,6 +1396,156 @@ function syncCallBar(){if(!callBar||!heroSec)return;callBar.classList.toggle('sh
 window.addEventListener('scroll',syncCallBar,{passive:true});
 window.addEventListener('resize',syncCallBar);
 syncCallBar();
+
+/* Gentle fade-in on scroll for the main blocks (see the matching CSS pass).
+   Skipped entirely when the visitor prefers reduced motion or when
+   IntersectionObserver is unavailable — in both cases nothing is hidden. */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window))return;
+  var targets=document.querySelectorAll('.hero-text,.hero-img,.sec-head,.about .record,.band-in,.svc-panel,.ledger,.grid2>*,.forms-box,.steps .step,#faqList details,.contact>*,.office-photo');
+  if(!targets.length)return;
+  targets.forEach(function(el){el.classList.add('reveal')});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.08,rootMargin:'0px 0px -32px 0px'});
+  targets.forEach(function(el){io.observe(el)});
+})();
+
+/* ---------- Mobile interactive pass: behaviour ----------
+   All of this is inert on desktop widths (guarded by matchMedia) and
+   fully disabled when the visitor prefers reduced motion. */
+(function(){
+  var mq=window.matchMedia('(max-width:860px)');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+
+  /* --- Services: line indicator, counter, arrows and finger swipe --- */
+  var panel=document.getElementById('svcPanel');
+  window.renderSvcMeta=function(){
+    var lines=document.getElementById('svcLines'),counter=document.getElementById('svcCounter');
+    if(!lines||!counter)return;
+    var idx=svcKeys.indexOf(curSvc);
+    lines.innerHTML=svcKeys.map(function(k,i){return '<button type="button" class="svc-line'+(k===curSvc?' on':'')+'" data-svc="'+k+'" aria-label="'+SERVICES[LANG][k].label+'"></button>'}).join('');
+    counter.textContent=('0'+(idx+1))+' / '+('0'+svcKeys.length);
+    var prev=document.getElementById('svcPrev'),next=document.getElementById('svcNext');
+    if(prev)prev.disabled=idx<=0;
+    if(next)next.disabled=idx>=svcKeys.length-1;
+    lines.querySelectorAll('.svc-line').forEach(function(b){b.addEventListener('click',function(){goSvc(svcKeys.indexOf(b.getAttribute('data-svc'))-idx)})});
+  };
+  function goSvc(dir){
+    if(!dir)return;
+    var idx=svcKeys.indexOf(curSvc)+dir;
+    if(idx<0||idx>=svcKeys.length)return;
+    var hint=document.getElementById('svcHint'); if(hint)hint.classList.add('used');
+    if(!mq.matches){curSvc=svcKeys[idx];renderTabs();renderSvc();return}
+    panel.classList.remove('in-l','in-r');panel.classList.add(dir>0?'out-l':'out-r');
+    setTimeout(function(){
+      curSvc=svcKeys[idx];renderTabs();renderSvc();
+      panel.classList.remove('out-l','out-r');panel.classList.add(dir>0?'in-l':'in-r');
+      setTimeout(function(){panel.classList.remove('in-l','in-r')},340);
+    },170);
+  }
+  var prevB=document.getElementById('svcPrev'),nextB=document.getElementById('svcNext');
+  if(prevB)prevB.addEventListener('click',function(){goSvc(-1)});
+  if(nextB)nextB.addEventListener('click',function(){goSvc(1)});
+  if(panel){
+    var tx=null,ty=null;
+    panel.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+    panel.addEventListener('touchend',function(e){
+      if(tx===null)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+      if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.6)goSvc(dx<0?1:-1);
+    },{passive:true});
+  }
+  renderSvcMeta();
+
+  /* --- Quick-consultation sheet, opened from the monogram button --- */
+  var fab=document.getElementById('fabBtn'),sheet=document.getElementById('sheet'),backdrop=document.getElementById('sheetBackdrop'),optsBox=document.getElementById('sheetOpts');
+  var sheetIdx=[0,1,2,3,6]; /* Tax, Bookkeeping, CFO, Payroll, Other — mirrors the form select */
+  function buildSheetOpts(){
+    var sel=document.getElementById('cService'); if(!sel||!optsBox)return;
+    optsBox.innerHTML=sheetIdx.map(function(i,pos){
+      return '<button type="button" class="sheet-opt" data-opt="'+i+'"><b>0'+(pos+1)+'</b><span>'+sel.options[i].textContent+'</span><i aria-hidden="true">→</i></button>';
+    }).join('');
+    optsBox.querySelectorAll('.sheet-opt').forEach(function(b){b.addEventListener('click',function(){chooseService(parseInt(b.getAttribute('data-opt'),10))})});
+  }
+  function openSheet(){buildSheetOpts();sheet.classList.add('open');backdrop.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.classList.add('sheet-lock')}
+  function closeSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('sheet-lock')}
+  function chooseService(i){
+    var sel=document.getElementById('cService'); if(sel)sel.selectedIndex=i;
+    closeSheet();
+    var form=document.getElementById('consultForm');
+    document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    if(form){form.classList.remove('flash');setTimeout(function(){form.classList.add('flash')},450)}
+    var name=document.getElementById('cName'); if(name)setTimeout(function(){name.focus({preventScroll:true})},900);
+  }
+  if(fab)fab.addEventListener('click',openSheet);
+  if(backdrop)backdrop.addEventListener('click',closeSheet);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+  /* Drag the sheet down by its handle to dismiss it */
+  if(sheet){
+    var sy=null;
+    sheet.addEventListener('touchstart',function(e){if(e.target.closest('.sheet-handle'))sy=e.changedTouches[0].clientY},{passive:true});
+    sheet.addEventListener('touchend',function(e){if(sy===null)return;var dy=e.changedTouches[0].clientY-sy;sy=null;if(dy>56)closeSheet()},{passive:true});
+  }
+
+  /* --- Scroll-driven dressing: progress hairline, chapter head, FAB,
+         hero parallax, steps line and the hero count-up --- */
+  var bar=document.getElementById('scrollBar');
+  var heroImg=document.querySelector('.hero-img img');
+  var stepsEl=document.querySelector('.steps'),stepsFill=null;
+  if(stepsEl&&mq.matches){
+    var holder=document.createElement('div');holder.className='steps-progress';holder.setAttribute('aria-hidden','true');
+    holder.innerHTML='<span></span>';stepsEl.appendChild(holder);stepsFill=holder.querySelector('span');
+  }
+  var chapters=[];
+  document.querySelectorAll('main>section').forEach(function(sec){
+    var kick=sec.querySelector('.sec-head .kicker');
+    var kind='';
+    if(sec.classList.contains('hero'))kind='hero';
+    else if(sec.classList.contains('quote-band'))kind='quote';
+    else if(kick)kind='kick';
+    else if(sec.querySelector('.steps'))kind='proc';
+    if(kind)chapters.push({el:sec,kind:kind,kick:kick});
+  });
+  function chapterLabel(c){
+    if(c.kind==='hero')return I18N[LANG].heroH1;
+    if(c.kind==='quote')return I18N[LANG].quoteBy.split('—')[0].trim();
+    if(c.kind==='proc')return I18N[LANG].procKicker;
+    return c.kick?c.kick.textContent.trim():'';
+  }
+  var counted=false;
+  function countUp(){
+    if(counted)return;counted=true;
+    var b=document.querySelector('.hero-stats b'); if(!b)return;
+    var start=null;
+    function tick(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);b.textContent=Math.round(20*(1-Math.pow(1-p,3)))+'+';if(p<1)requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  }
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      if(!mq.matches)return;
+      var st=window.scrollY||0,doc=document.documentElement;
+      var max=doc.scrollHeight-window.innerHeight;
+      var pct=max>0?Math.round(st/max*100):0;
+      if(bar)bar.style.width=pct+'%';
+      if(fab)fab.classList.toggle('show',st>window.innerHeight*.55);
+      if(heroImg&&st<window.innerHeight)heroImg.style.transform='scale(1.07) translateY('+(st*.06)+'px)';
+      if(stepsFill&&stepsEl){
+        var r=stepsEl.getBoundingClientRect();
+        var p=(window.innerHeight*.72-r.top)/(r.height||1);
+        stepsFill.style.height=Math.max(0,Math.min(1,p))*100+'%';
+      }
+      if(st<window.innerHeight*.8)countUp();
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+})();
 </script>
 </body>
 </html>
